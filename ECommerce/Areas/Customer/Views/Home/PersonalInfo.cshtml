@@ -1,0 +1,20 @@
+﻿@using ECommerce.ViewModel
+
+@model PersonVM
+
+
+<ul>
+
+    @foreach(var person in Model.Person)
+    {
+        <li>Id : @person.Id</li>
+        <li> Name : @person.Name</li>
+        <li>Age : @person.Age</li>
+        <li>Email : @person.Email</li>
+        <hr></hr>
+    }
+
+    <h3>Count of Person : @Model.Count</h3>
+ 
+
+</ul>

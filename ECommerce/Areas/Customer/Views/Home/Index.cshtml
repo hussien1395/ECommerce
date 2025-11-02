@@ -1,0 +1,158 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Header-->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Hussien Store</h1>
+            <p class="lead fw-normal text-white-50 mb-0">Welcome to Our Online Shop</p>
+        </div>
+    </div>
+</header>
+
+<form class="container my-3">
+    <div class="row g-3 align-items-center">
+        <!-- Product Name -->
+        <div class="col-md-3">
+            <input type="text" class="form-control" placeholder="Product Name" name="Name" value="@ViewBag.Name">
+        </div>
+
+        <!-- Min Price -->
+        <div class="col-md-2">
+            <input type="number" class="form-control" placeholder="Min Price" name="MinPrice" min="0" step="0.01" value="@ViewBag.MinPrice">
+        </div>
+
+        <!-- Max Price -->
+        <div class="col-md-2">
+            <input type="number" class="form-control" placeholder="Max Price" name="MaxPrice" min="0" step="0.01" value="@ViewBag.MaxPrice">
+        </div>
+
+        <!-- Category -->
+        <div class="col-md-2">
+            <select class="form-select" name="CategoryId">
+                <option value="" selected>--Select Category--</option>
+               @*  @foreach(var item in ViewData["categories"] as IEnumerable<Category>)
+                {
+                    <option value="">@item.Name</option>
+                } *@
+
+                @foreach (var item in ViewBag.Categories)
+                {
+                    @if (ViewBag.CategoryId==item.Id)
+                    {
+                        <option value="@item.Id" selected>@item.Name</option>
+                        continue;
+                    }
+                    <option value="@item.Id">@item.Name</option>
+                }
+            </select>
+        </div>
+
+        <!-- Brand -->
+        <div class="col-md-2">
+            <select class="form-select" name="BrandId">
+                <option value="" selected>--Select Brand--</option>
+
+                @foreach (var item in ViewBag.Brands)
+                {
+                    @if (ViewBag.BrandId == item.Id)
+                    {
+                        <option value="@item.Id" selected>@item.Name</option>
+                        continue;
+                    }
+                    <option value="@item.Id">@item.Name</option>
+                }
+            </select>
+        </div>
+
+        <!-- Hot -->
+        <div class="col-md-1 d-flex align-items-center gap-2">
+
+            @if(ViewBag.IsHot==true)
+            {
+                <input class="form-check-input mt-0" type="checkbox" id="hot" name="IsHot" value="true" checked>
+            }
+            else
+            {
+                <input class="form-check-input mt-0" type="checkbox" id="hot" name="IsHot" value="true">
+            }
+           
+            <label class="form-check-label" for="hot">Hot</label>
+        </div>
+
+        <!-- Filter Button -->
+        <div class="col-12">
+            <button type="submit" class="btn btn-dark btn-sm px-4">Filter</button>
+        </div>
+    </div>
+</form>
+
+<!-- Section-->
+<div class="container">
+    <section class="py-5">
+        <div class="container px-4 px-lg-5 mt-5">
+            <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+         
+             @foreach(var item in Model)
+                {
+                    <div class="col mb-5">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">@item.Category.Name</div>
+                           @if(item.Discount>=50)
+                            {
+                                <div class="badge bg-danger text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Hot</div>
+                            }
+                            <!-- Product image-->
+                            <img class="card-img-top" src="~/Uploads/Products/@item.MainImg" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">@item.Name</h5>
+                                    <!-- Product reviews-->
+                                    <div class="d-flex justify-content-center small text-warning mb-2">
+                                        
+                                        @for(int i =0;i<item.Rate;i++)
+                                        {
+                                            <div class="bi-star-fill"></div>
+                                        }
+
+                                    </div>
+                                    <!-- Product price-->
+                                    <span class="text-muted text-decoration-line-through">@item.Price</span>
+                                    @(item.Price - (item.Price*item.Discount/100))
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="#">Add to cart</a></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <div class="d-flex justify-content-center align-items-center">
+                <nav aria-label="Page navigation example">
+                     <ul class="pagination">
+
+                        <li class="page-item"><a class="page-link" href="?Page=@(ViewBag.CurrentPage-1)">Previous</a></li>
+                        
+                       @for(int i = 0;i<ViewBag.TotalPages;i++)
+                        {
+                           <li class="page-item"><a class="page-link" href="?Page=@(i+1)">@(i+1)</a></li>
+                        }
+       
+                   <li class="page-item"><a class="page-link" href="?Page=@(ViewBag.CurrentPage+1)">Next</a></li>
+                     </ul>
+                </nav>
+            </di>
+        </div>
+    </section>
+</div>
